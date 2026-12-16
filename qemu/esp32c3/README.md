@@ -135,6 +135,7 @@ To specify the desired strapping mode, it is necessary to add the following argu
 This sets the value of `GPIO_STRAP` register.
 * Use `0x08` for SPI flash boot mode (default)
 * Use `0x02` for UART0 download mode
+
 ### Check the boot mode in the ROM log
 
 Strapping values are target-specific. For example, on ESP32-C3 the ROM
