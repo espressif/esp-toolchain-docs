@@ -38,6 +38,32 @@ ninja -C build
 ```
 
 Compilation can take a few minutes depending on the components that were enabled or disabled previously. Upon completion, `build/qemu-system-xtensa` should be created.
+## Check the ESP32-S3 machine before booting
+
+From the root of your Espressif QEMU checkout, check the executable you
+just built before trying a firmware image:
+
+```bash
+./build/qemu-system-xtensa --version
+./build/qemu-system-xtensa -machine help | grep -w esp32s3
+```
+
+Look for `esp32s3` in the machine list. If the command above finds it but
+`qemu-system-xtensa -machine esp32s3` reports `unsupported machine type`,
+check which executable your shell selects:
+
+```bash
+type -a qemu-system-xtensa
+qemu-system-xtensa -machine help | grep -w esp32s3
+```
+
+Building QEMU does not change your shell's search path. On Linux, including
+Debian under WSL, the unqualified command may run a distribution package
+instead of the Espressif build. Use the absolute path to the executable
+that lists `esp32s3` in the examples below, even after changing to your
+application directory. If neither executable lists it, check that you
+built the [Espressif fork](https://github.com/espressif/qemu) with
+`xtensa-softmmu` enabled. The machine list does not depend on the flash image.
 
 # Compiling the ESP-IDF program to emulate
 
