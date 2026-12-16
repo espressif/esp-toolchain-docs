@@ -38,6 +38,7 @@ ninja -C build
 ```
 
 Compilation can take a few minutes depending on the components that were enabled or disabled previously. Upon completion, `build/qemu-system-xtensa` should be created.
+
 ## Check the ESP32-S3 machine before booting
 
 From the root of your Espressif QEMU checkout, check the executable you
