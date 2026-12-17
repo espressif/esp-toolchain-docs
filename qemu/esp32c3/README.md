@@ -136,6 +136,28 @@ This sets the value of `GPIO_STRAP` register.
 * Use `0x08` for SPI flash boot mode (default)
 * Use `0x02` for UART0 download mode
 
+### Check the boot mode in the ROM log
+
+Strapping values are target-specific. For example, on ESP32-C3 the ROM
+reports `UART0_BOOT` for `0x12` and `SPI_FAST_FLASH_BOOT` for `0x0f`.
+Use the ESP32-C3 values above instead of copying a setting from a different
+machine.
+
+To check the selected mode without flashing a device, run the following
+command with your merged image. The snapshot keeps writes to the emulated
+flash temporary.
+
+```bash
+qemu-system-riscv32 -machine esp32c3 -nographic \
+    -drive file=flash_image.bin,if=mtd,format=raw,snapshot=on \
+    -global driver=esp32c3.gpio,property=strap_mode,value=0x02
+```
+
+Look for `boot:0x2 (UART0_BOOT)` followed by `wait uart0 download`. Press
+`Ctrl+A` then `x` to exit QEMU. Repeat with `value=0x08` and look for
+`boot:0x8 (SPI_FAST_FLASH_BOOT)`. The ROM prints the boot mode before it
+checks the application image.
+
 ## Specifying eFuse storage
 
 By default, if no eFuse storage is specified on the command line, the emulated eFuses will all be set to 0, except the `WAFER_VERSION_MINOR` one, which represents the ECO version of the chip.
