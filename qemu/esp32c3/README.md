@@ -154,7 +154,7 @@ qemu-system-riscv32 -machine esp32c3 -nographic \
 ```
 
 Look for `boot:0x2 (UART0_BOOT)` followed by `wait uart0 download`. Press
-`Ctrl+A` then `X` to exit QEMU. Repeat with `value=0x08` and look for
+`Ctrl+A` then `x` to exit QEMU. Repeat with `value=0x08` and look for
 `boot:0x8 (SPI_FAST_FLASH_BOOT)`. The ROM prints the boot mode before it
 checks the application image.
 
